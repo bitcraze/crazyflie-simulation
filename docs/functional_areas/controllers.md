@@ -19,11 +19,12 @@ As of this [Pull request in the Crazyflie firmware repo](https://github.com/bitc
 
 [Clone the crazyflie-firmware](https://www.bitcraze.io/documentation/repository/crazyflie-firmware/master/building-and-flashing/build/#cloning) in another folder, then make the python bindings [via these instructions](https://www.bitcraze.io/documentation/repository/crazyflie-firmware/master/building-and-flashing/build/#build-python-bindings).
 
-Change the controller in the crazyflie robot model in webots to crazyflie_controller_py_firmware_pid, and adjust the following line to point to your crazyflie-firmware repo:
+Select `crazyflie_controller_py_firmware_pid` as the Crazyflie controller in Webots.
+If you cloned `crazyflie-firmware` next to `crazyflie-simulation`, the controller will find
+the bindings in `crazyflie-firmware/build`. For other layouts, set `firmware_build`
+in the controller to the absolute path of the directory containing `cffirmware.py`.
 
-    sys.path.append('../../../../../C/crazyflie-firmware')
-
-Press play with the simulator and use your keyboard to  control it.
+Press play in Webots and use the keyboard to control the Crazyflie.
 
 ## External socket control
 
