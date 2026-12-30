@@ -26,8 +26,11 @@ from controller import DistanceSensor
 from math import cos, sin, degrees, radians
 
 import sys
-# Change this path to your crazyflie-firmware folder
-sys.path.append('../../../../../c/crazyflie-firmware')
+from pathlib import Path
+
+# Look for the bindings in a sibling crazyflie-firmware checkout.
+firmware_build = Path(__file__).resolve().parents[5] / 'crazyflie-firmware' / 'build'
+sys.path.append(str(firmware_build))
 import cffirmware
 
 robot = Robot()
